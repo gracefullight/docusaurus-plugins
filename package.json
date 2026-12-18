@@ -20,7 +20,7 @@
   },
   "engines": {
     "bun": "1",
-    "node": "24"
+    "node": ">=26.15.1"
   },
   "name": "@gracefullight/docusaurus-plugins",
   "packageManager": "bun@1.4.2",
