@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [26.15.1]
+        node-version: [26.x]
     env:
       GIT_USER: github-actions[bot]
       GIT_PASS: ${{ secrets.GITHUB_TOKEN }}
