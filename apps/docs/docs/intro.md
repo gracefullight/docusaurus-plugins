@@ -36,4 +36,6 @@ Contributions are welcome. If you find a bug or want to suggest a new feature, p
 
 ## License
 
-This repository is licensed under the [MIT License](#license).
+This repository is licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](../../../LICENSE).
+
+Versions and contributions made before 2026-12-20 were released under the MIT License; see [LICENSES/MIT.txt](../../../LICENSES/MIT.txt).

@@ -18,7 +18,7 @@
     "docusaurus",
     "docusaurus plugin"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./dist/index.js",
   "name": "@gracefullight/docusaurus-plugin-chatra",
   "repository": "https://github.com/gracefullight/docusaurus-plugins",

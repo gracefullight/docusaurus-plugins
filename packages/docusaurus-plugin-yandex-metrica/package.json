@@ -21,7 +21,7 @@
     "docusaurus plugin",
     "web analytics"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./dist/index.js",
   "name": "@gracefullight/docusaurus-plugin-yandex-metrica",
   "repository": "https://github.com/gracefullight/docusaurus-plugins",
