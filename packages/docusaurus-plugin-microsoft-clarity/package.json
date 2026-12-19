@@ -21,7 +21,7 @@
     "analytics",
     "rum"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./dist/index.js",
   "name": "@gracefullight/docusaurus-plugin-microsoft-clarity",
   "repository": "https://github.com/gracefullight/docusaurus-plugins",

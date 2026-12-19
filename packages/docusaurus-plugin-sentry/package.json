@@ -20,7 +20,7 @@
     "analytics",
     "rum"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./dist/index.js",
   "name": "@gracefullight/docusaurus-plugin-sentry",
   "repository": "https://github.com/gracefullight/docusaurus-plugins",

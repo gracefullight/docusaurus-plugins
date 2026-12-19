@@ -20,7 +20,7 @@
     "web advertising",
     "ads"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "main": "./dist/index.js",
   "name": "@gracefullight/docusaurus-plugin-google-adsense",
   "repository": "https://github.com/gracefullight/docusaurus-plugins",
