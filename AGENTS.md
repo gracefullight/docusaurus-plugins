@@ -1,7 +1,7 @@
 # Repository Guidelines
 
 ## Project Structure & Module Organization
-- packages: Docusaurus plugins (e.g., `packages/docusaurus-plugin-sentry`) with `src/index.ts` and built `dist/`.
+- packages: Docusaurus plugins (e.g., `packages/docusaurus-plugin-scripts`, whose analytics, chat and ad services live in `src/services`) with `src/index.ts` and built `dist/`.
 - packages/tsconfig: Shared TS configs.
 - apps: Reserved for examples (currently empty).
 - config: Tooling configs (commitlint, lint-staged).
@@ -10,7 +10,7 @@
 ## Build, Test, and Development Commands
 - `bun run build`: Build all packages via Turbo (`dist/**`).
 - `bun run dev`: Watch builds across packages.
-- `bun run --filter <pkg> build`: Build a single package (e.g., `@gracefullight/docusaurus-plugin-sentry`).
+- `bun run --filter <pkg> build`: Build a single package (e.g., `@gracefullight/docusaurus-plugin-scripts`).
 - `bun run format`: Format code with Biome.
 - `bun run lint`: Lint and auto-fix with Biome.
 - `bun run publish-packages`: Build + version + publish with Changesets.

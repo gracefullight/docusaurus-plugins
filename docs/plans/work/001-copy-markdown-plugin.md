@@ -13,7 +13,7 @@ Ship a publishable Docusaurus plugin that copies stripped source markdown to the
 ## Context
 
 - Approved design: `docs/plans/designs/copy-markdown-plugin.md`
-- Monorepo pattern: small plugins in `packages/`, tsup CJS build, Joi validation (see `docusaurus-plugin-sentry`)
+- Monorepo pattern: small plugins in `packages/`, tsup CJS build, Joi validation (see `docusaurus-plugin-scripts`)
 - Turbo generator scaffolds `injectHtmlTags` plugins; this plugin needs `allContentLoaded`, `setGlobalData`, and `getClientModules` (new pattern for this repo)
 - Example app `apps/docs` currently has `blog: false`
 
