@@ -22,7 +22,7 @@ To use these plugins, you will need to configure them in your Docusaurus `docusa
 
 ## Contributing
 
-Contributions are welcome. If you find a bug or want to suggest a new feature, please open an issue or a pull request. A new analytics, chat or ad service goes into `@gracefullight/docusaurus-plugin-scripts` as one file in `src/services`. To start another kind of plugin, you can use the command `bun run gen plugin`.
+Contributions are welcome. If you find a bug or want to suggest a new feature, please open an issue or a pull request. A new analytics, chat or ad service goes into `@gracefullight/docusaurus-plugin-scripts`. Run `bun run gen service`: it asks for the service name, its required option and the host its script loads from. It then adds the service file, its registry entry, its key in the combined `Options`, its subpath in `exports` and `typesVersions`, sample options, a test, and a README section, and prints the steps left to you (the real install snippet and the README text). To start another kind of plugin, run `bun run gen plugin`, which creates a package under the repository's license.
 
 ## License
 
