@@ -1,6 +1,5 @@
 import {
   access,
-  copyFile,
   mkdir,
   readdir,
   readFile,
@@ -8,6 +7,9 @@ import {
   writeFile,
 } from "node:fs/promises";
 import { join } from "node:path";
+
+const repoBlobRoot =
+  "https://github.com/gracefullight/docusaurus-plugins/blob/main";
 
 async function main() {
   const monorepoRoot = join(process.cwd(), "..", "..");
@@ -41,7 +43,15 @@ async function main() {
     const readme = join(packagesRoot, dir.name, "README.md");
     try {
       await access(readme);
-      await copyFile(readme, join(outDir, `${dir.name}.md`));
+      const raw = await readFile(readme, "utf8");
+      // The package READMEs ship to npm, where `./LICENSE` is right. On the
+      // docs site it has no page behind it, so point it at the file on GitHub.
+      const licenseUrl = `${repoBlobRoot}/packages/${dir.name}/LICENSE`;
+      const rewritten = raw.replace(
+        /\((?:\.\/)?LICENSE\)/g,
+        `(${licenseUrl})`,
+      );
+      await writeFile(join(outDir, `${dir.name}.md`), rewritten, "utf8");
     } catch {
       /* ignore */
     }
