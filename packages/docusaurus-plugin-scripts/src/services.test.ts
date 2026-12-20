@@ -274,6 +274,7 @@ describe("every service", () => {
   });
 
   it("is exported as a normal plugin from its subpath module", async () => {
+    expect(services).toHaveLength(13);
     for (const service of services) {
       const subpath = service.name.slice(`${SCOPE}/`.length);
       const module = await import(`./services/${subpath}.ts`);
@@ -299,6 +300,8 @@ describe("every service", () => {
       [yandexMetrica, "counterId"],
     ] as const;
 
+    // Every service except vercelAnalytics has a required option.
+    expect(required).toHaveLength(12);
     for (const [service, option] of required) {
       expect(() => validateWith(service.validateOptions, {})).toThrow(
         `"${option}" is required`,
@@ -352,6 +355,7 @@ describe("hostile option values", () => {
   ] as const;
 
   it("never let a value close or open a script element", () => {
+    expect(stringServices).toHaveLength(11);
     for (const [service, options] of stringServices) {
       for (const tag of service.headTags(options as never)) {
         expect(tag.innerHTML ?? "").not.toMatch(/<\/?script/i);

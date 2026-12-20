@@ -130,7 +130,10 @@ describe("combined plugin", () => {
       clarity: { projectId: HOSTILE_VALUE },
     });
 
-    for (const tag of await injectedHeadTags(scripts, options)) {
+    const tags = await injectedHeadTags(scripts, options);
+
+    expect(tags).toHaveLength(4);
+    for (const tag of tags) {
       expect(tag.innerHTML ?? "").not.toMatch(/<\/?script/i);
     }
   });

@@ -233,6 +233,7 @@ describe("parity with the standalone packages", () => {
   for (const entry of cases) {
     describe(entry.service.key, () => {
       it("emits the same head tags for the same options", async () => {
+        expect(entry.options.length).toBeGreaterThan(0);
         for (const options of entry.options) {
           const legacyTags = await injectedHeadTags(
             entry.legacy.plugin as never,
@@ -248,6 +249,7 @@ describe("parity with the standalone packages", () => {
       });
 
       it("accepts the same options", () => {
+        expect(entry.options.length).toBeGreaterThan(0);
         for (const options of entry.options) {
           expect(
             validateWith(entry.service.validateOptions as never, options),
@@ -258,6 +260,7 @@ describe("parity with the standalone packages", () => {
       });
 
       it("rejects the same options with the same message", () => {
+        expect(entry.invalid.length).toBeGreaterThan(0);
         for (const options of entry.invalid) {
           let legacyMessage: string | undefined;
           try {

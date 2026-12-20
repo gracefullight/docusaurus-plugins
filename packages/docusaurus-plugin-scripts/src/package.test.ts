@@ -175,6 +175,7 @@ describe("module resolution from a site", () => {
   });
 
   it("resolves every service plugin by subpath", () => {
+    expect(subpaths).toHaveLength(13);
     for (const subpath of subpaths) {
       expect(resolvePlugin(`${packageJson.name}/${subpath}`)).toBe(
         path.join(packageDir, `dist/services/${subpath}.js`),
