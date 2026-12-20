@@ -5,6 +5,7 @@ import type {
   Plugin,
   Validate,
 } from "@docusaurus/types";
+import type { Options } from "./index";
 
 import { normalizePluginOptions } from "@docusaurus/utils-validation";
 
@@ -31,3 +32,20 @@ export async function injectedHeadTags<Options>(
 
 /** Option values that try to break out of a script, an attribute or a URL. */
 export const HOSTILE_VALUE = `x'";</script><script>alert(1)</script>&a=b#c/d`;
+
+/** Valid options for every service, keyed like the combined plugin. */
+export const SAMPLE_OPTIONS: Required<Options> = {
+  baiduAnalytics: { siteId: "0123abcd" },
+  channelio: { pluginKey: "plugin-key" },
+  chatra: { chatraId: "chatra-id" },
+  clarity: { projectId: "project-id" },
+  cloudflareAnalytics: { token: "token" },
+  gitter: { room: "org/room" },
+  googleAdsense: { adClient: "ca-pub-123" },
+  intercom: { appId: "abc123" },
+  metaPixel: { pixelId: "1234567890" },
+  naverAnalytics: { siteId: "site-id" },
+  sentry: { publicKey: "public-key", tracesSampleRate: 0.5 },
+  vercelAnalytics: { mode: "production" },
+  yandexMetrica: { counterId: 12_345, webvisor: true },
+};

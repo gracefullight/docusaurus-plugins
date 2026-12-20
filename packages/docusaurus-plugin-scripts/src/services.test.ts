@@ -14,7 +14,12 @@ import { naverAnalytics } from "./services/naver-analytics";
 import { sentry } from "./services/sentry";
 import { vercelAnalytics } from "./services/vercel-analytics";
 import { yandexMetrica } from "./services/yandex-metrica";
-import { HOSTILE_VALUE, injectedHeadTags, validateWith } from "./test-utils";
+import {
+  HOSTILE_VALUE,
+  injectedHeadTags,
+  SAMPLE_OPTIONS,
+  validateWith,
+} from "./test-utils";
 
 const SCOPE = "@gracefullight/docusaurus-plugin-scripts";
 
@@ -307,9 +312,13 @@ describe("every service", () => {
         `"${option}" is required`,
       );
     }
+    // Joi stops at the first error, so the other options must be valid.
     for (const service of services) {
       expect(() =>
-        validateWith(service.validateOptions, { notAnOption: true }),
+        validateWith(service.validateOptions, {
+          ...SAMPLE_OPTIONS[service.key],
+          notAnOption: true,
+        }),
       ).toThrow('"notAnOption" is not allowed');
     }
   });

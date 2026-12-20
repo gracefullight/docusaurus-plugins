@@ -1,5 +1,3 @@
-import type { Options } from "./index";
-
 import { describe, expect, it } from "vitest";
 import scripts, { validateOptions } from "./index";
 import { services } from "./registry";
@@ -7,23 +5,12 @@ import { channelio } from "./services/channelio";
 import { clarity } from "./services/clarity";
 import { naverAnalytics } from "./services/naver-analytics";
 import { yandexMetrica } from "./services/yandex-metrica";
-import { HOSTILE_VALUE, injectedHeadTags, validateWith } from "./test-utils";
-
-const sampleOptions: Required<Options> = {
-  baiduAnalytics: { siteId: "0123abcd" },
-  channelio: { pluginKey: "plugin-key" },
-  chatra: { chatraId: "chatra-id" },
-  clarity: { projectId: "project-id" },
-  cloudflareAnalytics: { token: "token" },
-  gitter: { room: "org/room" },
-  googleAdsense: { adClient: "ca-pub-123" },
-  intercom: { appId: "abc123" },
-  metaPixel: { pixelId: "1234567890" },
-  naverAnalytics: { siteId: "site-id" },
-  sentry: { publicKey: "public-key", tracesSampleRate: 0.5 },
-  vercelAnalytics: { mode: "production" },
-  yandexMetrica: { counterId: 12_345, webvisor: true },
-};
+import {
+  HOSTILE_VALUE,
+  injectedHeadTags,
+  SAMPLE_OPTIONS,
+  validateWith,
+} from "./test-utils";
 
 describe("combined plugin", () => {
   it("is named after the package", async () => {
@@ -57,13 +44,13 @@ describe("combined plugin", () => {
   });
 
   it("gives each service the same tags as its subpath plugin", async () => {
-    const options = validateWith(validateOptions, sampleOptions);
+    const options = validateWith(validateOptions, SAMPLE_OPTIONS);
     const subpathTags = [];
     for (const service of services) {
       subpathTags.push(
         ...(await injectedHeadTags(
           service.plugin as never,
-          sampleOptions[service.key],
+          SAMPLE_OPTIONS[service.key],
         )),
       );
     }
@@ -72,11 +59,11 @@ describe("combined plugin", () => {
   });
 
   it("accepts every service key with that service's options", () => {
-    expect(Object.keys(sampleOptions).sort()).toEqual(
+    expect(Object.keys(SAMPLE_OPTIONS).sort()).toEqual(
       services.map((service) => service.key).sort(),
     );
-    expect(validateWith(validateOptions, sampleOptions)).toEqual({
-      ...sampleOptions,
+    expect(validateWith(validateOptions, SAMPLE_OPTIONS)).toEqual({
+      ...SAMPLE_OPTIONS,
       id: "default",
     });
   });
