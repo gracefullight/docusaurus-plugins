@@ -15,6 +15,25 @@ const themeConfig: ThemeConfig = {
   },
 };
 
+// The 13 standalone script plugins were merged into
+// @gracefullight/docusaurus-plugin-scripts. Their old pages redirect to the
+// matching section of its page.
+const mergedPluginSections: Record<string, string> = {
+  "baidu-analytics": "baidu-analytics",
+  channelio: "channelio",
+  chatra: "chatra",
+  "cloudflare-analytics": "cloudflare-web-analytics",
+  gitter: "gitter",
+  "google-adsense": "google-adsense",
+  intercom: "intercom",
+  "meta-pixel": "meta-pixel",
+  "microsoft-clarity": "microsoft-clarity",
+  "naver-analytics": "naver-analytics",
+  sentry: "sentry",
+  "vercel-analytics": "vercel-web-analytics",
+  "yandex-metrica": "yandex-metrica",
+};
+
 const config: Config = {
   baseUrl: "/docusaurus-plugins/",
   // Ensure branch-based GH Pages deploys target the right branch
@@ -27,7 +46,20 @@ const config: Config = {
   },
   onBrokenLinks: "throw",
   organizationName: "gracefullight",
-  plugins: ["@gracefullight/docusaurus-plugin-copy-markdown"],
+  plugins: [
+    "@gracefullight/docusaurus-plugin-copy-markdown",
+    [
+      "@docusaurus/plugin-client-redirects",
+      {
+        redirects: Object.entries(mergedPluginSections).map(
+          ([name, section]) => ({
+            from: `/plugins/docusaurus-plugin-${name}/`,
+            to: `/plugins/docusaurus-plugin-scripts/#${section}`,
+          }),
+        ),
+      },
+    ],
+  ],
   presets: [
     [
       "classic",

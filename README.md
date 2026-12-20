@@ -2,24 +2,11 @@
 
 This monorepo contains a collection of plugins for [Docusaurus](https://docusaurus.io/) to enhance your documentation website. The following plugins are included:
 
-- [@gracefullight/docusaurus-plugin-baidu-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-baidu-analytics)
-- [@gracefullight/docusaurus-plugin-channelio](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-channelio)
-- [@gracefullight/docusaurus-plugin-chatra](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-chatra)
-- [@gracefullight/docusaurus-plugin-cloudflare-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-cloudflare-analytics)
-- [@gracefullight/docusaurus-plugin-copy-markdown](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-copy-markdown)
-- [@gracefullight/docusaurus-plugin-gitter](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-gitter)
-- [@gracefullight/docusaurus-plugin-google-adsense](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-google-adsense)
-- [@gracefullight/docusaurus-plugin-intercom](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-intercom)
-- [@gracefullight/docusaurus-plugin-meta-pixel](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-meta-pixel)
-- [@gracefullight/docusaurus-plugin-microsoft-clarity](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-microsoft-clarity)
-- [@gracefullight/docusaurus-plugin-naver-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-naver-analytics)
-- [@gracefullight/docusaurus-plugin-scripts](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-scripts)
-- [@gracefullight/docusaurus-plugin-sentry](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-sentry)
-- [@gracefullight/docusaurus-plugin-tailwind](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-tailwind)
-- [@gracefullight/docusaurus-plugin-vercel-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-vercel-analytics)
-- [@gracefullight/docusaurus-plugin-yandex-metrica](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-yandex-metrica)
+- [@gracefullight/docusaurus-plugin-scripts](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-scripts): analytics, chat and ad scripts for 13 services (Baidu Analytics, Channel.io, Chatra, Cloudflare Web Analytics, Gitter, Google AdSense, Intercom, Meta Pixel, Microsoft Clarity, Naver Analytics, Sentry, Vercel Web Analytics and Yandex Metrica), from one plugin entry or one subpath per service.
+- [@gracefullight/docusaurus-plugin-copy-markdown](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-copy-markdown): a Copy page as Markdown button on docs and blog pages.
+- [@gracefullight/docusaurus-plugin-tailwind](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-tailwind): Tailwind CSS for your Docusaurus site.
 
-`@gracefullight/docusaurus-plugin-scripts` puts the analytics, chat and ad plugins in this list (every one except `copy-markdown` and `tailwind`) behind one plugin, with one key or subpath per service. See its README for usage and a migration table.
+Each of the 13 services used to have a standalone package, such as `@gracefullight/docusaurus-plugin-microsoft-clarity` or `@gracefullight/docusaurus-plugin-sentry`. Those packages are no longer developed. The versions on npm keep working, and [Moving from the standalone packages](https://github.com/gracefullight/docusaurus-plugins/tree/main/packages/docusaurus-plugin-scripts#moving-from-the-standalone-packages) shows how to switch.
 
 ## Installation
 
@@ -35,7 +22,7 @@ To use these plugins, you will need to configure them in your Docusaurus `docusa
 
 ## Contributing
 
-Contributions are welcome. If you find a bug or want to suggest a new feature, please open an issue or a pull request. To contribute a new plugin, you can use the command `bun run gen plugin`.
+Contributions are welcome. If you find a bug or want to suggest a new feature, please open an issue or a pull request. A new analytics, chat or ad service goes into `@gracefullight/docusaurus-plugin-scripts` as one file in `src/services`. To start another kind of plugin, you can use the command `bun run gen plugin`.
 
 ## License
 
