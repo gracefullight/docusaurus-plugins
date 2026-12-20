@@ -822,10 +822,11 @@ function requote(
 }
 
 describe("same output as the standalone packages", () => {
-  it("covers every service", () => {
-    expect(standalone.map((record) => record.key).sort()).toEqual(
-      services.map((service) => service.key).sort(),
-    );
+  it("covers the 13 services that had a standalone package", () => {
+    const keys = new Set(services.map((service) => service.key));
+
+    expect(standalone).toHaveLength(13);
+    expect(standalone.filter((record) => !keys.has(record.key))).toEqual([]);
   });
 
   for (const record of standalone) {

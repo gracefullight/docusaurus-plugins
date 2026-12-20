@@ -12,40 +12,17 @@ export interface PluginOptions {
 
 export type Options = Partial<PluginOptions>;
 
-const pluginOptionsSchema = Joi.object({
+const pluginOptionsSchema = Joi.object<PluginOptions>({
   {{ option }}: Joi.string().required(),
 });
 
 export default async function {{ pluginNameCamel }}(
-  _: LoadContext,
-  _options: PluginOptions
+  _context: LoadContext,
+  _options: PluginOptions,
 ): Promise<Plugin> {
+  // TODO: add the lifecycle methods this plugin needs.
   return {
     name: "@gracefullight/docusaurus-plugin-{{ pluginName }}",
-    injectHtmlTags() {
-      return {
-        headTags: [
-          {
-            tagName: "link",
-            attributes: {
-              rel: "preconnect",
-              href: "https://{{ domain }}",
-            },
-          },
-          {
-            tagName: "script",
-            attributes: {
-              src: "https://",
-              async: true,
-            },
-          },
-          {
-            tagName: "script",
-            innerHTML: ``,
-          },
-        ],
-      };
-    },
   };
 }
 
@@ -53,6 +30,5 @@ export function validateOptions({
   options,
   validate,
 }: OptionValidationContext<Options, PluginOptions>) {
-  const validatedOptions = validate(pluginOptionsSchema, options);
-  return validatedOptions;
+  return validate(pluginOptionsSchema, options);
 }
