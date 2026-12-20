@@ -6,9 +6,15 @@ Following these guidelines helps to communicate that you respect the time of the
 
 ## How to contribute
 
-### Creating a new plugin
+### Adding a service or a plugin
 
-To create a new docusaurus plugin, run the following command:
+To add an analytics, chat or ad service to `@gracefullight/docusaurus-plugin-scripts`, run:
+
+```bash
+bun run gen service
+```
+
+To create a new Docusaurus plugin of another kind, run:
 
 ```bash
 bun run gen plugin

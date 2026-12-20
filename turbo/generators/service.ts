@@ -217,6 +217,8 @@ export function addServiceTest(source: string, names: ServiceNames): string {
   );
   const anchor = 'describe("every service", () => {';
   const at = indexOf(withImport, anchor, "services.test.ts");
+  // Object keys in the order Biome sorts them.
+  const unknownFirst = byText("notAnOption", option) < 0;
   const block = `describe("${key}", () => {
   it("loads the ${title} script", () => {
     expect(${key}.headTags({ ${option}: "${SAMPLE_VALUE}" })).toEqual([
@@ -237,8 +239,7 @@ export function addServiceTest(source: string, names: ServiceNames): string {
     );
     expect(() =>
       validateWith(${key}.validateOptions, {
-        notAnOption: true,
-        ${option}: "${SAMPLE_VALUE}",
+        ${unknownFirst ? `notAnOption: true,\n        ${option}: "${SAMPLE_VALUE}",` : `${option}: "${SAMPLE_VALUE}",\n        notAnOption: true,`}
       }),
     ).toThrow('"notAnOption" is not allowed');
   });
