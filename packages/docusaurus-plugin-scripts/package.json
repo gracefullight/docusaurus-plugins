@@ -1,0 +1,111 @@
+{
+  "author": {
+    "email": "gracefullight.dev@gmail.com",
+    "name": "gracefullight"
+  },
+  "dependencies": {
+    "@docusaurus/utils-validation": "^3"
+  },
+  "devDependencies": {
+    "@docusaurus/types": "^3",
+    "@gracefullight-docusaurus/tsconfig": "workspace:^",
+    "tsup": "*",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "exports": {
+    ".": "./dist/index.js",
+    "./baidu-analytics": "./dist/services/baidu-analytics.js",
+    "./channelio": "./dist/services/channelio.js",
+    "./chatra": "./dist/services/chatra.js",
+    "./clarity": "./dist/services/clarity.js",
+    "./cloudflare-analytics": "./dist/services/cloudflare-analytics.js",
+    "./gitter": "./dist/services/gitter.js",
+    "./google-adsense": "./dist/services/google-adsense.js",
+    "./intercom": "./dist/services/intercom.js",
+    "./meta-pixel": "./dist/services/meta-pixel.js",
+    "./naver-analytics": "./dist/services/naver-analytics.js",
+    "./package.json": "./package.json",
+    "./sentry": "./dist/services/sentry.js",
+    "./vercel-analytics": "./dist/services/vercel-analytics.js",
+    "./yandex-metrica": "./dist/services/yandex-metrica.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "docusaurus",
+    "docusaurus plugin",
+    "analytics",
+    "web analytics",
+    "chat",
+    "ads",
+    "baidu",
+    "channelio",
+    "chatra",
+    "clarity",
+    "cloudflare",
+    "gitter",
+    "google adsense",
+    "intercom",
+    "meta pixel",
+    "naver",
+    "sentry",
+    "vercel",
+    "yandex metrica"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "main": "./dist/index.js",
+  "name": "@gracefullight/docusaurus-plugin-scripts",
+  "repository": "https://github.com/gracefullight/docusaurus-plugins",
+  "scripts": {
+    "build": "tsup src/index.ts src/services/*.ts --format cjs --dts --minify",
+    "dev": "bun run build --watch",
+    "test": "vitest run"
+  },
+  "types": "./dist/index.d.ts",
+  "typesVersions": {
+    "*": {
+      "baidu-analytics": [
+        "./dist/services/baidu-analytics.d.ts"
+      ],
+      "channelio": [
+        "./dist/services/channelio.d.ts"
+      ],
+      "chatra": [
+        "./dist/services/chatra.d.ts"
+      ],
+      "clarity": [
+        "./dist/services/clarity.d.ts"
+      ],
+      "cloudflare-analytics": [
+        "./dist/services/cloudflare-analytics.d.ts"
+      ],
+      "gitter": [
+        "./dist/services/gitter.d.ts"
+      ],
+      "google-adsense": [
+        "./dist/services/google-adsense.d.ts"
+      ],
+      "intercom": [
+        "./dist/services/intercom.d.ts"
+      ],
+      "meta-pixel": [
+        "./dist/services/meta-pixel.d.ts"
+      ],
+      "naver-analytics": [
+        "./dist/services/naver-analytics.d.ts"
+      ],
+      "sentry": [
+        "./dist/services/sentry.d.ts"
+      ],
+      "vercel-analytics": [
+        "./dist/services/vercel-analytics.d.ts"
+      ],
+      "yandex-metrica": [
+        "./dist/services/yandex-metrica.d.ts"
+      ]
+    }
+  },
+  "version": "0.0.0"
+}
