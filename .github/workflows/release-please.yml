@@ -4,7 +4,35 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch: {}
+  # Manual run. With a package, that package's current version is published
+  # through the same `publish` job (npm ties a package's trusted publisher to
+  # this workflow file, so manual publishing must not live in another file).
+  # Without a package (the default `none`), it behaves like a push: it only
+  # runs release-please.
+  workflow_dispatch:
+    inputs:
+      package:
+        description: Package to publish (leave as "none" to only run release-please)
+        required: false
+        default: none
+        type: choice
+        options:
+          - none
+          - packages/docusaurus-plugin-baidu-analytics
+          - packages/docusaurus-plugin-channelio
+          - packages/docusaurus-plugin-chatra
+          - packages/docusaurus-plugin-cloudflare-analytics
+          - packages/docusaurus-plugin-copy-markdown
+          - packages/docusaurus-plugin-gitter
+          - packages/docusaurus-plugin-google-adsense
+          - packages/docusaurus-plugin-intercom
+          - packages/docusaurus-plugin-meta-pixel
+          - packages/docusaurus-plugin-microsoft-clarity
+          - packages/docusaurus-plugin-naver-analytics
+          - packages/docusaurus-plugin-sentry
+          - packages/docusaurus-plugin-tailwind
+          - packages/docusaurus-plugin-vercel-analytics
+          - packages/docusaurus-plugin-yandex-metrica
 
 permissions:
   contents: write
@@ -14,7 +42,9 @@ jobs:
   # 1. On every push to main, open/update a per-package release PR with the
   #    generated CHANGELOG + version bump. When a release PR is merged, this
   #    step instead tags the release and emits `paths_released`.
+  #    Skipped when a manual run asks to publish one package.
   release-please:
+    if: inputs.package == '' || inputs.package == 'none'
     runs-on: ubuntu-latest
     outputs:
       paths_released: ${{ steps.release.outputs.paths_released }}
@@ -26,30 +56,72 @@ jobs:
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
 
-  # 2. Publish only the packages that were just released. The matrix is the
-  #    JSON array of released package paths, so it is empty (job skipped) on
-  #    plain commits and only fans out when a release PR merge tags packages.
+  # 2. Publish to npm with trusted publishing (OIDC, no token). Each package's
+  #    trusted publisher on npmjs.com is this repository + this file name
+  #    (release-please.yml); do not rename the file or move this job.
+  #
+  #    - push (or a manual run without `package`): publish only the packages
+  #      that were just released. The matrix is the JSON array of released
+  #      package paths, so the job is skipped on plain commits and only fans
+  #      out when a release PR merge tags packages.
+  #    - workflow_dispatch with `package`: publish that one package at the
+  #      current version of the checked-out ref. release-please is skipped, so
+  #      `!cancelled()` lets this job run anyway.
   publish:
     needs: release-please
-    if: needs.release-please.outputs.paths_released != '[]' && needs.release-please.outputs.paths_released != ''
+    if: >-
+      ${{ !cancelled() && (
+        (github.event_name == 'workflow_dispatch' &&
+          inputs.package != '' && inputs.package != 'none') ||
+        (needs.release-please.result == 'success' &&
+          needs.release-please.outputs.paths_released != '' &&
+          needs.release-please.outputs.paths_released != '[]')
+      ) }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     strategy:
       fail-fast: false
       matrix:
-        path: ${{ fromJson(needs.release-please.outputs.paths_released) }}
+        path: ${{ fromJson(inputs.package != '' && inputs.package != 'none' && format('["{0}"]', inputs.package) || needs.release-please.outputs.paths_released || '[]') }}
     steps:
       - uses: actions/checkout@v5
       - uses: oven-sh/setup-bun@v2
+      # No registry-url: setup-node would write an .npmrc that expects a token
+      # and break the OIDC token exchange.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 26.x
       - name: INSTALL_PACKAGES
         run: bun install --frozen-lockfile
       - name: BUILD_PACKAGE
         run: bunx turbo run build --filter=./${{ matrix.path }}
+      - name: ENSURE_NPM_FOR_TRUSTED_PUBLISHING
+        run: |
+          npm_version="$(npm --version)"
+          required_version="11.5.1"
+          echo "node $(node --version), npm $npm_version"
+          lowest="$(printf '%s\n%s\n' "$required_version" "$npm_version" | sort -V | head -n 1)"
+          if [ "$lowest" != "$required_version" ]; then
+            echo "npm $npm_version is older than $required_version; upgrading npm..."
+            npm install -g npm@latest
+            npm_version="$(npm --version)"
+            echo "Upgraded npm to $npm_version"
+            lowest="$(printf '%s\n%s\n' "$required_version" "$npm_version" | sort -V | head -n 1)"
+            if [ "$lowest" != "$required_version" ]; then
+              echo "::error::npm $npm_version is older than $required_version, which trusted publishing requires."
+              exit 1
+            fi
+          fi
       - name: PUBLISH_TO_NPM
         working-directory: ${{ matrix.path }}
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > "$HOME/.npmrc"
-          printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > .npmrc
-          bun publish --access public --tolerate-republish
+          pkg_name="$(jq -er '.name' package.json)"
+          pkg_version="$(jq -er '.version' package.json)"
+          if npm view "$pkg_name@$pkg_version" version >/dev/null 2>&1; then
+            echo "$pkg_name@$pkg_version is already on npm; skipping publish."
+            exit 0
+          fi
+          echo "Publishing $pkg_name@$pkg_version..."
+          npm publish --access public
