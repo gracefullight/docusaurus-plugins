@@ -1,0 +1,41 @@
+amends "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.17.0/hk@2.17.0#/Builtins.pkl"
+
+// Pre-commit and the standalone `hk check` / `hk fix` hooks share these steps.
+// `glob = "**/*"` lets Biome itself decide which files it supports, and
+// --no-errors-on-unmatched keeps non-code files (markdown, python, shell)
+// from turning the hook into a failure.
+steps {
+  ["biome"] {
+    glob = "**/*"
+    check = "bunx biome check --no-errors-on-unmatched --files-ignore-unknown=true {{files}}"
+    fix = "bunx biome check --write --unsafe --no-errors-on-unmatched --files-ignore-unknown=true {{files}}"
+  }
+}
+
+hooks {
+  ["commit-msg"] {
+    steps {
+      ["commitlint"] {
+        check = "bunx commitlint --edit {{commit_msg_file}}"
+      }
+    }
+  }
+
+  ["prepare-commit-msg"] {
+    steps {
+      ["devmoji"] {
+        check = "bun run devmoji -e"
+      }
+    }
+  }
+
+  ["pre-push"] {
+    steps {
+      ["biome-check"] {
+        glob = "**/*"
+        check = "bunx biome check --no-errors-on-unmatched --files-ignore-unknown=true {{files}}"
+      }
+    }
+  }
+}

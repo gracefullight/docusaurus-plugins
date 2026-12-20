@@ -12,8 +12,6 @@
     "@turbo/gen": "^2.5.8",
     "devmoji": "^2.3.0",
     "es-toolkit": "^1.40.0",
-    "husky": "^9.1.7",
-    "lint-staged": "^16.2.5",
     "puppeteer": "^25.1.0",
     "tsup": "^8.5.0",
     "tsx": "^4.20.6",
@@ -32,8 +30,8 @@
     "dev": "turbo run dev --parallel",
     "format": "biome format --write .",
     "gen": "turbo gen",
+    "hooks:install": "hk install",
     "lint": "biome check --fix --unsafe --no-errors-on-unmatched",
-    "prepare": "husky",
     "test": "turbo run test"
   },
   "version": "0.3.0",
