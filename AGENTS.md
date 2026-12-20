@@ -4,7 +4,7 @@
 - packages: Docusaurus plugins (e.g., `packages/docusaurus-plugin-scripts`, whose analytics, chat and ad services live in `src/services`) with `src/index.ts` and built `dist/`.
 - packages/tsconfig: Shared TS configs.
 - apps: Reserved for examples (currently empty).
-- config: Tooling configs (commitlint, lint-staged).
+- config: Tooling configs (commitlint, hk).
 - .changeset: Versioning and release metadata.
 
 ## Build, Test, and Development Commands
@@ -14,6 +14,7 @@
 - `bun run format`: Format code with Biome.
 - `bun run lint`: Lint and auto-fix with Biome.
 - `bun run publish-packages`: Build + version + publish with Changesets.
+- `mise run hooks`: Install the hk git hooks (runs `hk install`).
 - Requirements: Node `24`, bun `1`.
 
 ## Coding Style & Naming Conventions
@@ -27,7 +28,7 @@
 - Aim for small, deterministic unit tests around plugin hooks.
 
 ## Commit & Pull Request Guidelines
-- Commits: Conventional Commits (e.g., `feat:`, `fix:`, `docs:`). Hooks enforce `commitlint` and Biome via Husky/lint-staged. Devmoji is available; emoji use is optional.
+- Commits: Conventional Commits (e.g., `feat:`, `fix:`, `docs:`). Hooks enforce `commitlint` and Biome via hk. Devmoji is available; emoji use is optional.
 - PRs: One focused change per PR. Include a summary, screenshots if UI-related (e.g., example app), and link related issues. Update `.changeset` with an appropriate bump for affected packages.
 - Naming: Prefer scopes per package (e.g., `@gracefullight/docusaurus-plugin-<name>`).
 
