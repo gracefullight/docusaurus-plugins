@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.2.6/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.5.15/schema.json",
   "assist": {
     "actions": {
       "source": {
@@ -38,6 +38,12 @@
       "!**/dist",
       "!**/node_modules",
       "!**/.agents",
+      "!**/.claude",
+      "!**/.codex",
+      "!**/.cursor",
+      "!**/.gemini",
+      "!**/.qwen",
+      "!**/.serena",
       "!**/pnpm-lock.yaml",
       "!**/*.log"
     ]
@@ -72,6 +78,7 @@
       "complexity": {
         "noExcessiveCognitiveComplexity": "error",
         "noUselessStringConcat": "error",
+        "noUselessUndefined": "error",
         "noUselessUndefinedInitialization": "error",
         "useSimplifiedLogicExpression": "error"
       },
@@ -90,10 +97,9 @@
       },
       "nursery": {
         "noFloatingPromises": "error",
-        "noUselessUndefined": "error",
         "useExhaustiveSwitchCases": "error"
       },
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "noEnum": "error",
         "noInferrableTypes": "error",
@@ -144,6 +150,118 @@
       }
     }
   },
+  "plugins": [
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/no-focused-tests.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/no-empty-test.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/no-assertion.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/tautological-expect.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/self-compare-expect.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/conditional-only-expect.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/empty-catch.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/expect-without-matcher.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/sleepy-test.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/standalone-expect.grit"
+    },
+    {
+      "includes": [
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/__tests__/**",
+        "tests/**",
+        "e2e/**"
+      ],
+      "path": "node_modules/@gracefullight/biome-plugin/rules/unawaited-async-expect.grit"
+    }
+  ],
   "vcs": {
     "clientKind": "git",
     "enabled": true,
