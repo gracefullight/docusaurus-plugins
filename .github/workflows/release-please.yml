@@ -68,6 +68,10 @@ jobs:
   #    - workflow_dispatch with `package`: publish that one package at the
   #      current version of the checked-out ref. release-please is skipped, so
   #      `!cancelled()` lets this job run anyway.
+  #
+  #    Each package is packed once and the tarball is uploaded as the artifact
+  #    `npm-pack-<tarball name without .tgz>` (kept 7 days) before npm publish
+  #    runs on that same file.
   publish:
     needs: release-please
     if: >-
@@ -115,8 +119,49 @@ jobs:
               exit 1
             fi
           fi
+      # Pack once, upload that tarball, then publish the same file, so the
+      # artifact is byte-for-byte what goes to npm. The artifact is uploaded
+      # before any publish attempt, so it exists even when publishing fails
+      # (for example a new package that has no trusted publisher yet and is
+      # published by hand with `npm publish <file>.tgz --access public`).
+      - name: PACK_PACKAGE
+        id: pack
+        working-directory: ${{ matrix.path }}
+        run: |
+          set -o pipefail
+          # npm 11 prints a list, npm 12 an object keyed by package name.
+          pack_info="$(npm pack --json | jq -ec 'if type == "array" then .[0] else first(.[]) end')"
+          tarball="$(jq -er '.filename' <<< "$pack_info")"
+          integrity="$(jq -er '.integrity' <<< "$pack_info")"
+          sha256="$(sha256sum "$tarball" | cut -d ' ' -f 1)"
+          artifact="npm-pack-${tarball%.tgz}"
+          echo "Packed $tarball (sha256 $sha256, npm integrity $integrity)"
+          {
+            echo "tarball=$tarball"
+            echo "artifact=$artifact"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### $artifact"
+            echo
+            echo "| Tarball | sha256 | npm integrity |"
+            echo "| --- | --- | --- |"
+            echo "| \`$tarball\` | \`$sha256\` | \`$integrity\` |"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: UPLOAD_TARBALL
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.pack.outputs.artifact }}
+          path: ${{ matrix.path }}/${{ steps.pack.outputs.tarball }}
+          if-no-files-found: error
+          retention-days: 7
+          # A .tgz is already compressed.
+          compression-level: 0
+          # A re-run of the job uploads under the same name.
+          overwrite: true
       - name: PUBLISH_TO_NPM
         working-directory: ${{ matrix.path }}
+        env:
+          TARBALL: ${{ steps.pack.outputs.tarball }}
         run: |
           pkg_name="$(jq -er '.name' package.json)"
           pkg_version="$(jq -er '.version' package.json)"
@@ -124,5 +169,5 @@ jobs:
             echo "$pkg_name@$pkg_version is already on npm; skipping publish."
             exit 0
           fi
-          echo "Publishing $pkg_name@$pkg_version..."
-          npm publish --access public
+          echo "Publishing $pkg_name@$pkg_version from $TARBALL..."
+          npm publish "./$TARBALL" --access public
