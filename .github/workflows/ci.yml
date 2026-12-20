@@ -1,0 +1,41 @@
+name: PR Check
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Compare against the pull request's base branch. Turborepo and Biome
+      # both need its history, hence the full fetch below.
+      BASE_REF: origin/${{ github.base_ref }}
+      TURBO_SCM_BASE: origin/${{ github.base_ref }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # Reads the Bun version from `packageManager` in package.json.
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+      - name: INSTALL_PACKAGES
+        run: bun install --frozen-lockfile
+      # Only files changed by the pull request, so a change that touches no
+      # file Biome handles (for example only Markdown) still passes.
+      - name: LINT_CHANGED_FILES
+        run: bunx biome ci --changed --since="$BASE_REF" --no-errors-on-unmatched --files-ignore-unknown=true
+      # Builds and tests the packages the pull request changes and the
+      # packages that depend on them. With no such package, nothing runs.
+      - name: BUILD_AND_TEST_AFFECTED_PACKAGES
+        run: bunx turbo run build test --affected
