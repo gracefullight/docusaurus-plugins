@@ -2,6 +2,10 @@
 
 This Docusaurus plugin adds support for Google AdSense on your website.
 
+## License
+
+This package is licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](./LICENSE).
+
 ## Installation
 
 You can install this plugin via bun:

@@ -2,6 +2,10 @@
 
 Add a single **Copy page as Markdown** button below the title on Docusaurus docs and blog pages. Copied content comes from the source markdown file with frontmatter removed.
 
+## License
+
+This package is licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](./LICENSE).
+
 ## Installation
 
 ```bash
