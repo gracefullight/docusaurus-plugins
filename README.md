@@ -13,10 +13,13 @@ This monorepo contains a collection of plugins for [Docusaurus](https://docusaur
 - [@gracefullight/docusaurus-plugin-meta-pixel](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-meta-pixel)
 - [@gracefullight/docusaurus-plugin-microsoft-clarity](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-microsoft-clarity)
 - [@gracefullight/docusaurus-plugin-naver-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-naver-analytics)
+- [@gracefullight/docusaurus-plugin-scripts](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-scripts)
 - [@gracefullight/docusaurus-plugin-sentry](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-sentry)
 - [@gracefullight/docusaurus-plugin-tailwind](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-tailwind)
 - [@gracefullight/docusaurus-plugin-vercel-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-vercel-analytics)
 - [@gracefullight/docusaurus-plugin-yandex-metrica](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-yandex-metrica)
+
+`@gracefullight/docusaurus-plugin-scripts` puts the analytics, chat and ad plugins in this list (every one except `copy-markdown` and `tailwind`) behind one plugin, with one key or subpath per service. See its README for usage and a migration table.
 
 ## Installation
 

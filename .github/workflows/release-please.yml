@@ -29,6 +29,7 @@ on:
           - packages/docusaurus-plugin-meta-pixel
           - packages/docusaurus-plugin-microsoft-clarity
           - packages/docusaurus-plugin-naver-analytics
+          - packages/docusaurus-plugin-scripts
           - packages/docusaurus-plugin-sentry
           - packages/docusaurus-plugin-tailwind
           - packages/docusaurus-plugin-vercel-analytics
