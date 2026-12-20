@@ -1,5 +1,5 @@
 {
   "packages/docusaurus-plugin-copy-markdown": "0.4.1",
-  "packages/docusaurus-plugin-scripts": "1.0.0",
+  "packages/docusaurus-plugin-scripts": "1.0.1",
   "packages/docusaurus-plugin-tailwind": "1.1.1"
 }
