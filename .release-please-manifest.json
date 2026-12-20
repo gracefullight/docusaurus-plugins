@@ -5,7 +5,7 @@
   "packages/docusaurus-plugin-cloudflare-analytics": "1.0.0",
   "packages/docusaurus-plugin-copy-markdown": "0.4.0",
   "packages/docusaurus-plugin-gitter": "1.0.0",
-  "packages/docusaurus-plugin-google-adsense": "1.0.0",
+  "packages/docusaurus-plugin-google-adsense": "1.0.1",
   "packages/docusaurus-plugin-intercom": "1.0.0",
   "packages/docusaurus-plugin-meta-pixel": "1.0.0",
   "packages/docusaurus-plugin-microsoft-clarity": "1.0.0",
