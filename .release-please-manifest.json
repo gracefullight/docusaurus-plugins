@@ -12,6 +12,6 @@
   "packages/docusaurus-plugin-naver-analytics": "1.0.1",
   "packages/docusaurus-plugin-sentry": "1.0.0",
   "packages/docusaurus-plugin-tailwind": "1.1.1",
-  "packages/docusaurus-plugin-vercel-analytics": "1.0.1",
+  "packages/docusaurus-plugin-vercel-analytics": "1.0.2",
   "packages/docusaurus-plugin-yandex-metrica": "1.0.2"
 }
