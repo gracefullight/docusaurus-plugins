@@ -47,10 +47,7 @@ async function main() {
       // The package READMEs ship to npm, where `./LICENSE` is right. On the
       // docs site it has no page behind it, so point it at the file on GitHub.
       const licenseUrl = `${repoBlobRoot}/packages/${dir.name}/LICENSE`;
-      const rewritten = raw.replace(
-        /\((?:\.\/)?LICENSE\)/g,
-        `(${licenseUrl})`,
-      );
+      const rewritten = raw.replace(/\((?:\.\/)?LICENSE\)/g, `(${licenseUrl})`);
       await writeFile(join(outDir, `${dir.name}.md`), rewritten, "utf8");
     } catch {
       /* ignore */
