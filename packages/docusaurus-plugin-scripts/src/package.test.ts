@@ -188,7 +188,9 @@ describe("module resolution from a site", () => {
       createRequire(path.join(siteDir, "docusaurus.config.js")).resolve(
         `${packageJson.name}/dist/index.js`,
       ),
-    ).toThrow();
+    ).toThrow(
+      expect.objectContaining({ code: "ERR_PACKAGE_PATH_NOT_EXPORTED" }),
+    );
   });
 
   for (const [mode, compilerOptions] of Object.entries(resolutionModes)) {
