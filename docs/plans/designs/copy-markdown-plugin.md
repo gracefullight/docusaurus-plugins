@@ -10,14 +10,14 @@ Build a new Docusaurus plugin in the `@gracefullight/docusaurus-plugins` monorep
 
 ## Decisions
 
-| Topic | Decision |
-|-------|----------|
-| Scope | Blog + docs in one plugin |
-| Content strategy | Source-based (Approach 1); no HTML fallback in v1 |
-| Frontmatter | Strip YAML block; optionally inject `# title` from frontmatter when body lacks H1 |
-| UI | Single button below title; no dropdown; copy to clipboard only |
-| Placement | Client-side DOM injection (zero swizzle); optional exported React component later |
-| Example app | Enable blog in `apps/docs` with sample post |
+| Topic            | Decision                                                                          |
+| ---------------- | --------------------------------------------------------------------------------- |
+| Scope            | Blog + docs in one plugin                                                         |
+| Content strategy | Source-based (Approach 1); no HTML fallback in v1                                 |
+| Frontmatter      | Strip YAML block; optionally inject `# title` from frontmatter when body lacks H1 |
+| UI               | Single button below title; no dropdown; copy to clipboard only                    |
+| Placement        | Client-side DOM injection (zero swizzle); optional exported React component later |
+| Example app      | Enable blog in `apps/docs` with sample post                                       |
 
 ## Architecture
 
@@ -43,12 +43,12 @@ packages/docusaurus-plugin-copy-markdown/
 
 ```typescript
 interface PluginOptions {
-  stripFrontmatter?: boolean;           // default: true
+  stripFrontmatter?: boolean; // default: true
   injectTitleFromFrontmatter?: boolean; // default: true
-  buttonLabel?: string;                 // default: "Copy page"
-  buttonClassName?: string;             // default: Infima outline button classes
-  includeDocs?: boolean;                // default: true
-  includeBlog?: boolean;                // default: true
+  buttonLabel?: string; // default: "Copy page"
+  buttonClassName?: string; // default: Infima outline button classes
+  includeDocs?: boolean; // default: true
+  includeBlog?: boolean; // default: true
 }
 ```
 
@@ -106,7 +106,11 @@ Registered via `getClientModules()`. Re-runs on SPA navigation; removes `[data-c
 
 ```html
 <div data-copy-markdown-button class="copy-markdown-button-container">
-  <button type="button" class="button button--outline button--sm" aria-label="Copy page as Markdown">
+  <button
+    type="button"
+    class="button button--outline button--sm"
+    aria-label="Copy page as Markdown"
+  >
     Copy page
   </button>
 </div>
@@ -128,10 +132,10 @@ Inserted immediately after the title header block.
 
 ### Runtime dependencies
 
-| Package | Purpose |
-|---------|---------|
-| `@docusaurus/utils-validation` | Joi schema for options |
-| `gray-matter` | Frontmatter parse/strip |
+| Package                        | Purpose                 |
+| ------------------------------ | ----------------------- |
+| `@docusaurus/utils-validation` | Joi schema for options  |
+| `gray-matter`                  | Frontmatter parse/strip |
 
 ### Peer dependencies
 

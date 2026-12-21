@@ -44,7 +44,10 @@ Every service is also a plugin of its own under a subpath of this package. It ta
 ```js docusaurus.config.js
 module.exports = {
   plugins: [
-    ["@gracefullight/docusaurus-plugin-scripts/clarity", { projectId: "YOUR_PROJECT_ID" }],
+    [
+      "@gracefullight/docusaurus-plugin-scripts/clarity",
+      { projectId: "YOUR_PROJECT_ID" },
+    ],
   ],
 };
 ```
@@ -55,21 +58,21 @@ Each service adds its standard install snippet to `<head>`, after a preconnect l
 
 ## Services
 
-| Service | Key | Subpath | Options |
-| --- | --- | --- | --- |
-| [Baidu Analytics](#baidu-analytics) | `baiduAnalytics` | `/baidu-analytics` | `siteId` |
-| [Channel.io](#channelio) | `channelio` | `/channelio` | `pluginKey` |
-| [Chatra](#chatra) | `chatra` | `/chatra` | `chatraId` |
-| [Cloudflare Web Analytics](#cloudflare-web-analytics) | `cloudflareAnalytics` | `/cloudflare-analytics` | `token` |
-| [Gitter](#gitter) | `gitter` | `/gitter` | `room` |
-| [Google AdSense](#google-adsense) | `googleAdsense` | `/google-adsense` | `adClient` |
-| [Intercom](#intercom) | `intercom` | `/intercom` | `appId` |
-| [Meta Pixel](#meta-pixel) | `metaPixel` | `/meta-pixel` | `pixelId` |
-| [Microsoft Clarity](#microsoft-clarity) | `clarity` | `/clarity` | `projectId` |
-| [Naver Analytics](#naver-analytics) | `naverAnalytics` | `/naver-analytics` | `siteId` |
-| [Sentry](#sentry) | `sentry` | `/sentry` | `publicKey`, `lazy`, `tracesSampleRate` |
-| [Vercel Web Analytics](#vercel-web-analytics) | `vercelAnalytics` | `/vercel-analytics` | `mode` |
-| [Yandex Metrica](#yandex-metrica) | `yandexMetrica` | `/yandex-metrica` | `counterId`, `webvisor` |
+| Service                                               | Key                   | Subpath                 | Options                                 |
+| ----------------------------------------------------- | --------------------- | ----------------------- | --------------------------------------- |
+| [Baidu Analytics](#baidu-analytics)                   | `baiduAnalytics`      | `/baidu-analytics`      | `siteId`                                |
+| [Channel.io](#channelio)                              | `channelio`           | `/channelio`            | `pluginKey`                             |
+| [Chatra](#chatra)                                     | `chatra`              | `/chatra`               | `chatraId`                              |
+| [Cloudflare Web Analytics](#cloudflare-web-analytics) | `cloudflareAnalytics` | `/cloudflare-analytics` | `token`                                 |
+| [Gitter](#gitter)                                     | `gitter`              | `/gitter`               | `room`                                  |
+| [Google AdSense](#google-adsense)                     | `googleAdsense`       | `/google-adsense`       | `adClient`                              |
+| [Intercom](#intercom)                                 | `intercom`            | `/intercom`             | `appId`                                 |
+| [Meta Pixel](#meta-pixel)                             | `metaPixel`           | `/meta-pixel`           | `pixelId`                               |
+| [Microsoft Clarity](#microsoft-clarity)               | `clarity`             | `/clarity`              | `projectId`                             |
+| [Naver Analytics](#naver-analytics)                   | `naverAnalytics`      | `/naver-analytics`      | `siteId`                                |
+| [Sentry](#sentry)                                     | `sentry`              | `/sentry`               | `publicKey`, `lazy`, `tracesSampleRate` |
+| [Vercel Web Analytics](#vercel-web-analytics)         | `vercelAnalytics`     | `/vercel-analytics`     | `mode`                                  |
+| [Yandex Metrica](#yandex-metrica)                     | `yandexMetrica`       | `/yandex-metrica`       | `counterId`, `webvisor`                 |
 
 ### Baidu Analytics
 
@@ -77,9 +80,9 @@ Each service adds its standard install snippet to `<head>`, after a preconnect l
 
 **Where to find the site ID:** open the tracking code Baidu Tongji gives you for your site. The site ID is the string after `hm.js?` in that code, as in `https://hm.baidu.com/hm.js?<site ID>`.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `siteId` | string | yes | none | Your Baidu Tongji site ID. |
+| Option   | Type   | Required | Default | Description                |
+| -------- | ------ | -------- | ------- | -------------------------- |
+| `siteId` | string | yes      | none    | Your Baidu Tongji site ID. |
 
 In the combined entry:
 
@@ -107,9 +110,9 @@ Replaces [`@gracefullight/docusaurus-plugin-baidu-analytics`](#moving-from-the-s
 
 **Where to find the plugin key:** in the JavaScript install code Channel Talk gives you for your channel, it is the `pluginKey` passed to `ChannelIO('boot', ...)`.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `pluginKey` | string | yes | none | Your Channel Talk plugin key. |
+| Option      | Type   | Required | Default | Description                   |
+| ----------- | ------ | -------- | ------- | ----------------------------- |
+| `pluginKey` | string | yes      | none    | Your Channel Talk plugin key. |
 
 In the combined entry:
 
@@ -137,9 +140,9 @@ Replaces [`@gracefullight/docusaurus-plugin-channelio`](#moving-from-the-standal
 
 **Where to find the Chatra ID:** in the widget installation code from your Chatra dashboard, it is the value assigned to `ChatraID` (`w.ChatraID = '...'`).
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `chatraId` | string | yes | none | Your Chatra ID. |
+| Option     | Type   | Required | Default | Description     |
+| ---------- | ------ | -------- | ------- | --------------- |
+| `chatraId` | string | yes      | none    | Your Chatra ID. |
 
 In the combined entry:
 
@@ -167,9 +170,9 @@ Replaces [`@gracefullight/docusaurus-plugin-chatra`](#moving-from-the-standalone
 
 **Where to find the token:** in the [Cloudflare dashboard](https://dash.cloudflare.com), open Web Analytics, add or select your site, and look at its JS snippet. The token is the `token` value in `data-cf-beacon='{"token": "..."}'`.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `token` | string | yes | none | Your Web Analytics site token. |
+| Option  | Type   | Required | Default | Description                    |
+| ------- | ------ | -------- | ------- | ------------------------------ |
+| `token` | string | yes      | none    | Your Web Analytics site token. |
 
 In the combined entry:
 
@@ -197,9 +200,9 @@ Replaces [`@gracefullight/docusaurus-plugin-cloudflare-analytics`](#moving-from-
 
 **Where to find the room:** it is the room's path on gitter.im, for example `my-org/my-room` for `https://gitter.im/my-org/my-room`.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `room` | string | yes | none | The Gitter room to open, as `org/room`. |
+| Option | Type   | Required | Default | Description                             |
+| ------ | ------ | -------- | ------- | --------------------------------------- |
+| `room` | string | yes      | none    | The Gitter room to open, as `org/room`. |
 
 In the combined entry:
 
@@ -227,9 +230,9 @@ Replaces [`@gracefullight/docusaurus-plugin-gitter`](#moving-from-the-standalone
 
 **Where to find the ad client:** it is your AdSense publisher ID with the `ca-` prefix, `ca-pub-` followed by 16 digits. AdSense shows the publisher ID in your account information, and the ad code it gives you contains it as `client=ca-pub-...`.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `adClient` | string | yes | none | Your AdSense client, `ca-pub-` followed by your publisher number. |
+| Option     | Type   | Required | Default | Description                                                       |
+| ---------- | ------ | -------- | ------- | ----------------------------------------------------------------- |
+| `adClient` | string | yes      | none    | Your AdSense client, `ca-pub-` followed by your publisher number. |
 
 In the combined entry:
 
@@ -257,9 +260,9 @@ Replaces [`@gracefullight/docusaurus-plugin-google-adsense`](#moving-from-the-st
 
 **Where to find the app ID:** it is your Intercom workspace ID, which Intercom also calls the app ID. It is the `app_id` in the Messenger installation code, and the part after `/a/apps/` in the address of your Intercom workspace.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `appId` | string | yes | none | Your Intercom workspace (app) ID. |
+| Option  | Type   | Required | Default | Description                       |
+| ------- | ------ | -------- | ------- | --------------------------------- |
+| `appId` | string | yes      | none    | Your Intercom workspace (app) ID. |
 
 In the combined entry:
 
@@ -287,9 +290,9 @@ Replaces [`@gracefullight/docusaurus-plugin-intercom`](#moving-from-the-standalo
 
 **Where to find the pixel ID:** in Meta Events Manager, select your pixel (Meta also calls it a dataset). The pixel ID is the number shown with it.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `pixelId` | string | yes | none | Your Meta Pixel ID. |
+| Option    | Type   | Required | Default | Description         |
+| --------- | ------ | -------- | ------- | ------------------- |
+| `pixelId` | string | yes      | none    | Your Meta Pixel ID. |
 
 In the combined entry:
 
@@ -317,9 +320,9 @@ Replaces [`@gracefullight/docusaurus-plugin-meta-pixel`](#moving-from-the-standa
 
 **Where to find the project ID:** in Clarity, open your project's settings. The project ID is shown on the overview, and it is the last argument of the tracking code, `"clarity", "script", "<project ID>"`.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `projectId` | string | yes | none | Your Clarity project ID. |
+| Option      | Type   | Required | Default | Description              |
+| ----------- | ------ | -------- | ------- | ------------------------ |
+| `projectId` | string | yes      | none    | Your Clarity project ID. |
 
 In the combined entry:
 
@@ -347,9 +350,9 @@ Replaces [`@gracefullight/docusaurus-plugin-microsoft-clarity`](#moving-from-the
 
 **Where to find the site ID:** [site management](https://analytics.naver.com/management/mysites.html) in Naver Analytics lists your sites with their IDs. It is also the value of `wcs_add["wa"]` in the tracking script.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `siteId` | string | yes | none | Your Naver Analytics site ID. |
+| Option   | Type   | Required | Default | Description                   |
+| -------- | ------ | -------- | ------- | ----------------------------- |
+| `siteId` | string | yes      | none    | Your Naver Analytics site ID. |
 
 In the combined entry:
 
@@ -377,11 +380,11 @@ Replaces [`@gracefullight/docusaurus-plugin-naver-analytics`](#moving-from-the-s
 
 **Where to find the public key:** in Sentry, open your project's settings, Client Keys (DSN), and look at the Loader Script. The public key is the part of its address between `https://js.sentry-cdn.com/` and `.min.js`. See [Using the Loader](https://docs.sentry.io/platforms/javascript/install/lazy-load-sentry/#using-the-loader).
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `publicKey` | string | yes | none | The public key of your project's Loader Script. |
-| `lazy` | boolean | no | `true` | `true` writes `data-lazy="yes"`. `false` writes `data-lazy="no"`, which tells the Loader Script to load the SDK right away instead of lazily. |
-| `tracesSampleRate` | number from 0 to 1 | no | `1` | Passed to `Sentry.init`: the share of transactions sent for tracing. |
+| Option             | Type               | Required | Default | Description                                                                                                                                   |
+| ------------------ | ------------------ | -------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `publicKey`        | string             | yes      | none    | The public key of your project's Loader Script.                                                                                               |
+| `lazy`             | boolean            | no       | `true`  | `true` writes `data-lazy="yes"`. `false` writes `data-lazy="no"`, which tells the Loader Script to load the SDK right away instead of lazily. |
+| `tracesSampleRate` | number from 0 to 1 | no       | `1`     | Passed to `Sentry.init`: the share of transactions sent for tracing.                                                                          |
 
 In the combined entry:
 
@@ -409,9 +412,9 @@ Replaces [`@gracefullight/docusaurus-plugin-sentry`](#moving-from-the-standalone
 
 **There is no key:** turn on Web Analytics for the project in the Vercel dashboard, and add the plugin.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `mode` | string | no | none | `development` or `test` loads the debug script (`/v1/script.debug.js`); any other value, or none, loads `/v1/script.js`. |
+| Option | Type   | Required | Default | Description                                                                                                              |
+| ------ | ------ | -------- | ------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `mode` | string | no       | none    | `development` or `test` loads the debug script (`/v1/script.debug.js`); any other value, or none, loads `/v1/script.js`. |
 
 In the combined entry:
 
@@ -437,10 +440,10 @@ Replaces [`@gracefullight/docusaurus-plugin-vercel-analytics`](#moving-from-the-
 
 **Where to find the counter ID:** Yandex Metrica shows the counter (tag) number next to each counter in your list of counters. Pass it as a number, not a string.
 
-| Option | Type | Required | Default | Description |
-| --- | --- | --- | --- | --- |
-| `counterId` | number | yes | none | Your Yandex Metrica counter ID. |
-| `webvisor` | boolean | no | `false` | Turns on Session Replay (Webvisor). |
+| Option      | Type    | Required | Default | Description                         |
+| ----------- | ------- | -------- | ------- | ----------------------------------- |
+| `counterId` | number  | yes      | none    | Your Yandex Metrica counter ID.     |
+| `webvisor`  | boolean | no       | `false` | Turns on Session Replay (Webvisor). |
 
 In the combined entry:
 
@@ -466,29 +469,35 @@ Replaces [`@gracefullight/docusaurus-plugin-yandex-metrica`](#moving-from-the-st
 
 Each service used to be a package of its own. Those 13 packages are no longer developed: the versions on npm keep working, but new sites should use this package, and fixes and new options land only here. Each standalone package maps to one key and one subpath, and the option names are the same, so you can move them by copy and paste.
 
-| Standalone package | Key in the combined config | Subpath |
-| --- | --- | --- |
-| [docusaurus-plugin-baidu-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-baidu-analytics) | `baiduAnalytics` | `/baidu-analytics` |
-| [docusaurus-plugin-channelio](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-channelio) | `channelio` | `/channelio` |
-| [docusaurus-plugin-chatra](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-chatra) | `chatra` | `/chatra` |
-| [docusaurus-plugin-cloudflare-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-cloudflare-analytics) | `cloudflareAnalytics` | `/cloudflare-analytics` |
-| [docusaurus-plugin-gitter](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-gitter) | `gitter` | `/gitter` |
-| [docusaurus-plugin-google-adsense](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-google-adsense) | `googleAdsense` | `/google-adsense` |
-| [docusaurus-plugin-intercom](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-intercom) | `intercom` | `/intercom` |
-| [docusaurus-plugin-meta-pixel](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-meta-pixel) | `metaPixel` | `/meta-pixel` |
-| [docusaurus-plugin-microsoft-clarity](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-microsoft-clarity) | `clarity` | `/clarity` |
-| [docusaurus-plugin-naver-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-naver-analytics) | `naverAnalytics` | `/naver-analytics` |
-| [docusaurus-plugin-sentry](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-sentry) | `sentry` | `/sentry` |
-| [docusaurus-plugin-vercel-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-vercel-analytics) | `vercelAnalytics` | `/vercel-analytics` |
-| [docusaurus-plugin-yandex-metrica](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-yandex-metrica) | `yandexMetrica` | `/yandex-metrica` |
+| Standalone package                                                                                                            | Key in the combined config | Subpath                 |
+| ----------------------------------------------------------------------------------------------------------------------------- | -------------------------- | ----------------------- |
+| [docusaurus-plugin-baidu-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-baidu-analytics)           | `baiduAnalytics`           | `/baidu-analytics`      |
+| [docusaurus-plugin-channelio](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-channelio)                       | `channelio`                | `/channelio`            |
+| [docusaurus-plugin-chatra](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-chatra)                             | `chatra`                   | `/chatra`               |
+| [docusaurus-plugin-cloudflare-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-cloudflare-analytics) | `cloudflareAnalytics`      | `/cloudflare-analytics` |
+| [docusaurus-plugin-gitter](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-gitter)                             | `gitter`                   | `/gitter`               |
+| [docusaurus-plugin-google-adsense](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-google-adsense)             | `googleAdsense`            | `/google-adsense`       |
+| [docusaurus-plugin-intercom](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-intercom)                         | `intercom`                 | `/intercom`             |
+| [docusaurus-plugin-meta-pixel](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-meta-pixel)                     | `metaPixel`                | `/meta-pixel`           |
+| [docusaurus-plugin-microsoft-clarity](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-microsoft-clarity)       | `clarity`                  | `/clarity`              |
+| [docusaurus-plugin-naver-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-naver-analytics)           | `naverAnalytics`           | `/naver-analytics`      |
+| [docusaurus-plugin-sentry](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-sentry)                             | `sentry`                   | `/sentry`               |
+| [docusaurus-plugin-vercel-analytics](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-vercel-analytics)         | `vercelAnalytics`          | `/vercel-analytics`     |
+| [docusaurus-plugin-yandex-metrica](https://www.npmjs.com/package/@gracefullight/docusaurus-plugin-yandex-metrica)             | `yandexMetrica`            | `/yandex-metrica`       |
 
 For example, these two standalone entries:
 
 ```js docusaurus.config.js
 module.exports = {
   plugins: [
-    ["@gracefullight/docusaurus-plugin-microsoft-clarity", { projectId: "YOUR_PROJECT_ID" }],
-    ["@gracefullight/docusaurus-plugin-sentry", { publicKey: "YOUR_PUBLIC_KEY", lazy: true }],
+    [
+      "@gracefullight/docusaurus-plugin-microsoft-clarity",
+      { projectId: "YOUR_PROJECT_ID" },
+    ],
+    [
+      "@gracefullight/docusaurus-plugin-sentry",
+      { publicKey: "YOUR_PUBLIC_KEY", lazy: true },
+    ],
   ],
 };
 ```
