@@ -804,21 +804,29 @@ const servicesByKey = Object.fromEntries(
   services.map((service) => [service.key, service]),
 );
 
+/**
+ * Applies `quoting` to the recorded tags. `missing` lists every `before` that
+ * a tag's script did not contain, so the test can fail on a stale pair.
+ */
 function requote(
   tags: HtmlTagObject[],
   quoting: [string, string][] = [],
-): HtmlTagObject[] {
-  return tags.map((tag) => {
+): { missing: string[]; tags: HtmlTagObject[] } {
+  const missing: string[] = [];
+  const requoted = tags.map((tag) => {
     if (tag.innerHTML === undefined) {
       return tag;
     }
     let innerHTML = tag.innerHTML;
     for (const [before, after] of quoting) {
-      expect(innerHTML).toContain(before);
+      if (!innerHTML.includes(before)) {
+        missing.push(before);
+      }
       innerHTML = innerHTML.replaceAll(before, after);
     }
     return { ...tag, innerHTML };
   });
+  return { missing, tags: requoted };
 }
 
 describe("same output as the standalone packages", () => {
@@ -829,39 +837,38 @@ describe("same output as the standalone packages", () => {
     expect(standalone.filter((record) => !keys.has(record.key))).toEqual([]);
   });
 
-  for (const record of standalone) {
-    describe(record.package, () => {
-      const service = servicesByKey[record.key];
+  describe.each(standalone)("$package", (record) => {
+    const service = servicesByKey[record.key];
 
-      it("emits the recorded head tags", async () => {
-        expect(record.outputs.length).toBeGreaterThan(0);
-        for (const { options, tags } of record.outputs) {
-          const expected = requote(tags, record.quoting);
+    it("emits the recorded head tags", async () => {
+      expect(record.outputs.length).toBeGreaterThan(0);
+      for (const { options, tags } of record.outputs) {
+        const { missing, tags: expected } = requote(tags, record.quoting);
 
-          expect(service.headTags(options as never)).toEqual(expected);
-          expect(
-            await injectedHeadTags(service.plugin as never, options),
-          ).toEqual(expected);
-        }
-      });
-
-      it("accepts the recorded options", () => {
-        expect(record.outputs.length).toBeGreaterThan(0);
-        for (const { options } of record.outputs) {
-          expect(
-            validateWith(service.validateOptions as never, options),
-          ).toEqual({ ...options, id: "default" });
-        }
-      });
-
-      it("rejects invalid options with the recorded messages", () => {
-        expect(record.invalid.length).toBeGreaterThan(0);
-        for (const { message, options } of record.invalid) {
-          expect(() =>
-            validateWith(service.validateOptions as never, options),
-          ).toThrow(message);
-        }
-      });
+        expect(missing).toEqual([]);
+        expect(service.headTags(options as never)).toEqual(expected);
+        expect(
+          await injectedHeadTags(service.plugin as never, options),
+        ).toEqual(expected);
+      }
     });
-  }
+
+    it("accepts the recorded options", () => {
+      expect(record.outputs.length).toBeGreaterThan(0);
+      for (const { options } of record.outputs) {
+        expect(validateWith(service.validateOptions as never, options)).toEqual(
+          { ...options, id: "default" },
+        );
+      }
+    });
+
+    it("rejects invalid options with the recorded messages", () => {
+      expect(record.invalid.length).toBeGreaterThan(0);
+      for (const { message, options } of record.invalid) {
+        expect(() =>
+          validateWith(service.validateOptions as never, options),
+        ).toThrow(message);
+      }
+    });
+  });
 });

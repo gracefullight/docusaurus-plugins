@@ -67,10 +67,10 @@ bunx docusaurus write-translations
 
 This writes keys into `i18n/[locale]/code.json`. The plugin uses:
 
-| ID | Default (en) |
-| --- | --- |
+| ID                         | Default (en)            |
+| -------------------------- | ----------------------- |
 | `copyMarkdown.buttonLabel` | `Copy page as Markdown` |
-| `copyMarkdown.copiedLabel` | `Copied!` |
+| `copyMarkdown.copiedLabel` | `Copied!`               |
 
 ### 3. Translate for each locale
 
@@ -93,16 +93,16 @@ At runtime the client reads `@generated/codeTranslations` for the active locale.
 
 ## Options
 
-| Option | Type | Default | Description |
-| --- | --- | --- | --- |
-| `stripFrontmatter` | `boolean` | `true` | Remove YAML frontmatter from copied content |
-| `injectTitleFromFrontmatter` | `boolean` | `true` | Prepend `# title` when the body has no leading heading |
-| `buttonLabel` | `string` | _(from i18n)_ | Visible button label; overrides locale translation |
-| `copiedLabel` | `string` | _(from i18n)_ | Success feedback label; overrides locale translation |
-| `buttonClassName` | `string` | `""` | Additional CSS classes appended to the button (for theme-specific styling) |
-| `buttonAlignment` | `"left" \| "center" \| "right"` | `"right"` | Horizontal alignment of the button below the page title |
-| `includeDocs` | `boolean` | `true` | Process documentation pages |
-| `includeBlog` | `boolean` | `true` | Process blog posts |
+| Option                       | Type                            | Default       | Description                                                                |
+| ---------------------------- | ------------------------------- | ------------- | -------------------------------------------------------------------------- |
+| `stripFrontmatter`           | `boolean`                       | `true`        | Remove YAML frontmatter from copied content                                |
+| `injectTitleFromFrontmatter` | `boolean`                       | `true`        | Prepend `# title` when the body has no leading heading                     |
+| `buttonLabel`                | `string`                        | _(from i18n)_ | Visible button label; overrides locale translation                         |
+| `copiedLabel`                | `string`                        | _(from i18n)_ | Success feedback label; overrides locale translation                       |
+| `buttonClassName`            | `string`                        | `""`          | Additional CSS classes appended to the button (for theme-specific styling) |
+| `buttonAlignment`            | `"left" \| "center" \| "right"` | `"right"`     | Horizontal alignment of the button below the page title                    |
+| `includeDocs`                | `boolean`                       | `true`        | Process documentation pages                                                |
+| `includeBlog`                | `boolean`                       | `true`        | Process blog posts                                                         |
 
 ## Behavior
 

@@ -4,11 +4,11 @@
     "name": "gracefullight"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.5.15",
+    "@biomejs/biome": "^2.6.11",
     "@commitlint/cli": "^20.1.0",
     "@commitlint/config-conventional": "^20.0.0",
     "@commitlint/types": "^20.0.0",
-    "@gracefullight/biome-plugin": "^0.2.8",
+    "@gracefullight/biome-plugin": "^0.2.11",
     "@turbo/gen": "^2.5.8",
     "devmoji": "^2.3.0",
     "es-toolkit": "^1.40.0",

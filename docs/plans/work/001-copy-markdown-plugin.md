@@ -27,16 +27,16 @@ Ship a publishable Docusaurus plugin that copies stripped source markdown to the
 
 ## Tasks
 
-| # | Task | Agent | Priority | Status | Dependencies |
-|---|------|-------|----------|--------|--------------|
-| 1 | Scaffold `packages/docusaurus-plugin-copy-markdown` (package.json, tsconfig, tsup dual entry, CHANGELOG stub) | backend | P0 | DONE | — |
-| 2 | Implement `markdown-processor.ts` (gray-matter, strip frontmatter, title injection, light MDX cleanup) | backend | P0 | DONE | 1 |
-| 3 | Implement `route-collector.ts` (walk docs/blog routes from `allContentLoaded`, skip index/tag/archive pages) | backend | P0 | DONE | 1 |
-| 4 | Implement plugin `index.ts` (Joi options, `allContentLoaded` → `setGlobalData`, `getClientModules`, `validateOptions`) | backend | P0 | DONE | 2, 3 |
-| 5 | Implement client module `copy-markdown-button.ts` (pathname lookup, DOM injection below title, clipboard + "Copied!" feedback, SPA cleanup) | frontend | P0 | DONE | 4 |
-| 6 | Wire `apps/docs` (enable blog, sample post, workspace plugin dep, config) | frontend | P1 | DONE | 4, 5 |
-| 7 | Write README (install, options, limitations) + add `.changeset` for initial release | docs | P1 | DONE | 6 |
-| 8 | QA: `bun run build`, `apps/docs` dev/build, verify button on docs intro + blog post | qa | P1 | DONE | 7 |
+| #   | Task                                                                                                                                        | Agent    | Priority | Status | Dependencies |
+| --- | ------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------- | ------ | ------------ |
+| 1   | Scaffold `packages/docusaurus-plugin-copy-markdown` (package.json, tsconfig, tsup dual entry, CHANGELOG stub)                               | backend  | P0       | DONE   | —            |
+| 2   | Implement `markdown-processor.ts` (gray-matter, strip frontmatter, title injection, light MDX cleanup)                                      | backend  | P0       | DONE   | 1            |
+| 3   | Implement `route-collector.ts` (walk docs/blog routes from `allContentLoaded`, skip index/tag/archive pages)                                | backend  | P0       | DONE   | 1            |
+| 4   | Implement plugin `index.ts` (Joi options, `allContentLoaded` → `setGlobalData`, `getClientModules`, `validateOptions`)                      | backend  | P0       | DONE   | 2, 3         |
+| 5   | Implement client module `copy-markdown-button.ts` (pathname lookup, DOM injection below title, clipboard + "Copied!" feedback, SPA cleanup) | frontend | P0       | DONE   | 4            |
+| 6   | Wire `apps/docs` (enable blog, sample post, workspace plugin dep, config)                                                                   | frontend | P1       | DONE   | 4, 5         |
+| 7   | Write README (install, options, limitations) + add `.changeset` for initial release                                                         | docs     | P1       | DONE   | 6            |
+| 8   | QA: `bun run build`, `apps/docs` dev/build, verify button on docs intro + blog post                                                         | qa       | P1       | DONE   | 7            |
 
 ## Done When
 
@@ -50,12 +50,12 @@ Ship a publishable Docusaurus plugin that copies stripped source markdown to the
 
 ## Decision Log
 
-| Date | Decision | Rationale |
-|------|----------|-----------|
-| 2026-05-26 | Source-based copy, no HTML fallback | Predictable LLM-friendly output; matches brainstorm |
-| 2026-05-26 | Client DOM injection over theme swizzle | Zero-config install; swizzle deferred to v1.1 |
-| 2026-05-26 | Single button, copy only | User requirement; no dropdown |
-| 2026-05-26 | Complexity: Medium | New package + client module + example app; no cross-service API |
+| Date       | Decision                                | Rationale                                                       |
+| ---------- | --------------------------------------- | --------------------------------------------------------------- |
+| 2026-05-26 | Source-based copy, no HTML fallback     | Predictable LLM-friendly output; matches brainstorm             |
+| 2026-05-26 | Client DOM injection over theme swizzle | Zero-config install; swizzle deferred to v1.1                   |
+| 2026-05-26 | Single button, copy only                | User requirement; no dropdown                                   |
+| 2026-05-26 | Complexity: Medium                      | New package + client module + example app; no cross-service API |
 
 ## Progress Notes
 
